@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-162240-84E7-MinimumUniversalPointSetSizeByIntegerSummation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "52b89161bb1e984b47c62a9ff8350ac0c8fe616bdfca041069c0d30dc24d12b1",
+      "source": {
+        "revision": "a80e00b68ac80bc85cdf5f00c19823b475eadba8",
+        "path": "README.md",
+        "sha256": "4c4440f9f5bcbeeb6c6c187ec559d714c2538cd3d25b0ff6d300b408c628f6fa",
+        "authors": [
+          "Bojan Mohar"
+        ],
+        "locator": "Problem 45, Statement, minimum as a function of the order",
+        "prior_credit": "TOPP attributes the question to Bojan Mohar through János Pach. The integer formula is proposed here. It uses perturbation as in Scheucher, Schrezenmaier and Steiner and a radius estimate of Basu and Roy."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that for every $n$ the minimum size of a universal point set is $L-\\lfloor\\log_B Z\\rfloor$. Prove both attainment and the lower bound for every universal set.",
+          "title": "The smallest universal point set from an integer sum",
+          "value": "A finite integer sum gives a proposed exact value for each order without a real feasibility oracle."
+        },
+        "zh": {
+          "statement": "证明对任意 $n$，通用点集的最小点数为 $L-\\lfloor\\log_B Z\\rfloor$。既要证明该值可以达到，也要证明所有通用点集都满足这个下界。",
+          "title": "用整数求和计算最小通用点集的大小",
+          "value": "给出逐阶求值的有限整数和，无需调用实数可行性判定。"
+        }
+      }
+    }
+  }
 }
