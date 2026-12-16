@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "52b89161bb1e984b47c62a9ff8350ac0c8fe616bdfca041069c0d30dc24d12b1",
-      "source": {
-        "revision": "a80e00b68ac80bc85cdf5f00c19823b475eadba8",
-        "path": "README.md",
-        "sha256": "4c4440f9f5bcbeeb6c6c187ec559d714c2538cd3d25b0ff6d300b408c628f6fa",
-        "authors": [
-          "Bojan Mohar"
-        ],
-        "locator": "Problem 45, Statement, minimum as a function of the order",
-        "prior_credit": "TOPP attributes the question to Bojan Mohar through János Pach. The integer formula is proposed here. It uses perturbation as in Scheucher, Schrezenmaier and Steiner and a radius estimate of Basu and Roy."
-      },
       "reading": {
         "en": {
           "statement": "Prove that for every $n$ the minimum size of a universal point set is $L-\\lfloor\\log_B Z\\rfloor$. Prove both attainment and the lower bound for every universal set.",
@@ -35,7 +23,43 @@
           "title": "用整数求和计算最小通用点集的大小",
           "value": "给出逐阶求值的有限整数和，无需调用实数可行性判定。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The formula gives zero at order zero and one at order one. In each case the grid has one cell. The empty map uses no cells. At order two take two distinct cells. A configuration of fewer than three sites does not require a determinant constraint.",
+        "correspondence": {
+          "conclusion": "Prove that for every $n$ the minimum size of a universal point set is $L-\\lfloor\\log_B Z\\rfloor$. Prove both attainment and the lower bound for every universal set.",
+          "correspondence": "Round coordinates after multiplying by $M=64(R+1)$, then translate by $MR$ along both axes. The coordinates lie between zero and $2MR<b$. In units before scaling, each difference changes by at most $1/M$. The error in a determinant is at most $8R/M+2/M^2<1$. Hence distinct triple signs and all selected drawings survive. Fewer than three sites are immediate. The same bound applied to one graph shows that precisely the planar matrices have a passing map. A positive batch therefore gives a universal set and the rounded optimum gives a positive batch using at most that many sites. This proves the proposed equality without an oracle for real feasibility or a test for the unknown minimum. The separate growth question is unchanged.",
+          "definitions": "All matrices are included. Multiple encodings of one graph may take the same drawing. Product weights remove maps failing the determinant test exactly when some map passes for that matrix. A matrix with no passing map places no restriction. All batch entries count toward the union, but unrestricted maps can reuse a cell already occupied by the edgeless graph when the order is positive. The radix exceeds the total number of batches by one. Thus the highest occupied exponent in the sum is the slot count minus the minimum number of sites used by a positive batch. This identity also follows by bounding the sum between that leading power and the next one.",
+          "hypotheses": "A universal set for order $n$ is a finite set in the real plane on which every simple planar graph on $n$ vertices admits an injective straight-line drawing. Edges meet only at common endpoints. No other vertex lies on an edge. The subset and labeling may depend on the graph. Set $L=n2^{n^2}$, $R=2^{2^{(L+10)^8}}$ and $b=1024(R+1)^2$, using $b=1$ instead when $n\\le1$. Let $B=(b^2)^L+1$. Use every Boolean $n\\times n$ matrix $a$, reading only entries strictly above the diagonal as edges. A map $p$ assigns the labels to cells of $\\{0,\\ldots,b-1\\}^2$. Write $D(i,j,k)=\\det(p_j-p_i,p_k-p_i)$. Give $s(a,p)$ value one if the cells are distinct, all distinct triples have nonzero determinant, and each two edges $ij,kl$ with four different ends satisfy $D(i,j,k)D(i,j,l)>0$ or $D(k,l,i)D(k,l,j)>0$. Otherwise give it value zero. Put $w(a,p)=s(a,p)+\\prod_q(1-s(a,q))$, using all maps $q$. A batch $x$ selects one map $x_a$ per matrix. Let $u(x)$ be the number of distinct cells in all its maps together. Sum over every batch to obtain $$Z=\\sum_x B^{L-u(x)}\\prod_a w(a,x_a).$$",
+          "reviewer": "site-review-5bgL6sk34G5eHnlTro1cNCxFM1iqaTmgLYETCE2YyHc",
+          "scope": "Choose one drawing per graph on a smallest universal set. A sufficiently small simultaneous perturbation preserves distinctness, separation of disjoint edges and nonincidence of vertices with edges. Avoid all collinear triples. For $3\\le m\\le L$ sites, scale so every desired signed determinant $D$ is at least one. Form the sum of squares of $D-1-z^2$ using a separate real slack variable for each unordered triple. This integer polynomial has degree four, at most $k=2m+\\binom m3$ variables and coefficient bit size at most $64(L+1)^3$, since each summand expands from at most eight signed terms. In Basu and Roy, Theorem 2, take $d'=10$, so $D$ in their notation is $8k+2$ and $N=10\\cdot9^{k-1}$. For $L\\ge32$, $k\\le L^3$, $N\\le 2^{4L^3}$ and each of their two rho terms is at most $2^{20L^3}$ by bounding bit lengths by their arguments. Their modified bit size is at most $2^{30L^3}$. The binary logarithm of their radius is then at most $2^{50L^3}<2^{(L+10)^8}$. This gives coordinates of magnitude at most $R$ with all required signed areas at least one.",
+          "source_statement": "Prove that for every $n$ the minimum size of a universal point set is $L-\\lfloor\\log_B Z\\rfloor$. Prove both attainment and the lower bound for every universal set."
+        },
+        "dependencies": "Straight drawings for planar graphs, general position perturbation, the determinant test for segment crossings, the explicit radius bound for an integer polynomial, rounding, finite sums and products and the floor of a logarithm to an integer base.",
+        "domains": "Natural orders and finite simple graphs in the real Euclidean plane. The proposed value uses only bounded finite functions, integers, natural subtraction and integer logarithms.",
+        "evidence": {
+          "audit_sha256": "3660e9b4e962f0f6c67e957b6979ab9c665c6dc1829284aac67a073f174f3225",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5904c24679cd8e82c4a043ea8674c380c38958d7353881d14af128a3bf934e67"
+        },
+        "nonvacuity": "The edgeless graph forces distinct vertex images for positive orders. For each planar graph choose a straight drawing. The union of the sites of one such drawing per matrix has at most as many sites as the number of slots. Thus an optimal set exists with at most that many sites.",
+        "preparer": "site-publication-a80e00b68ac80bc85cdf5f00c19823b475eadba8",
+        "reviewer": "site-review-5bgL6sk34G5eHnlTro1cNCxFM1iqaTmgLYETCE2YyHc",
+        "source_sha256": "4c4440f9f5bcbeeb6c6c187ec559d714c2538cd3d25b0ff6d300b408c628f6fa",
+        "target_digest": "52b89161bb1e984b47c62a9ff8350ac0c8fe616bdfca041069c0d30dc24d12b1"
+      },
+      "source": {
+        "authors": [
+          "Bojan Mohar"
+        ],
+        "locator": "Problem 45, Statement, minimum as a function of the order",
+        "path": "README.md",
+        "prior_credit": "TOPP attributes the question to Bojan Mohar through János Pach. The integer formula is proposed here. It uses perturbation as in Scheucher, Schrezenmaier and Steiner and a radius estimate of Basu and Roy.",
+        "revision": "a80e00b68ac80bc85cdf5f00c19823b475eadba8",
+        "sha256": "4c4440f9f5bcbeeb6c6c187ec559d714c2538cd3d25b0ff6d300b408c628f6fa"
+      },
+      "state": "ready",
+      "target_digest": "52b89161bb1e984b47c62a9ff8350ac0c8fe616bdfca041069c0d30dc24d12b1"
     }
   }
 }
